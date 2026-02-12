@@ -52,11 +52,36 @@ Model Waveform
 <img width="706" height="167" alt="image" src="https://github.com/user-attachments/assets/bff0d8fd-d679-444e-af37-0b34585853c1" />
 
 Program
-
+```
+Am = 9.5;
+Ac = 19;
+fm = 709;
+fc = 7090;
+fs = 70900;
+t = 0:1/fs:2/fm;
+m1 = Am*cos(2*3.14*fm*t);
+subplot(4,1,1);
+plot(t,m1);
+c1 = Ac*cos(2*3.14*fc*t);
+subplot(4,1,2);
+plot(t,c1);
+m2 = Am*cos(1.57-(2*3.14*fm*t));
+c2 = Ac*cos(1.57-(2*3.14*fc*t));
+s1 = m1.*c1;
+s2 = m2.*c2;
+LSB = s1+s2;
+subplot(4,1,3);
+plot(t,LSB);
+USB = s1-s2;
+subplot(4,1,4);
+plot(t,USB);
+```
 OUTPUT WAVEFORM
+<img width="1917" height="1136" alt="image" src="https://github.com/user-attachments/assets/c2a29cee-9752-434d-9a79-7f3988defe7b" />
 
 TABULATION
 
+<img width="1430" height="995" alt="image" src="https://github.com/user-attachments/assets/4171929b-0ca4-4781-9cef-8e379af9d221" />
 
 
 
